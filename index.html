@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Download Muniz Namkeen POS</title>
-<meta name="claude:search" content="Download page for the Muniz Namkeen POS Android app. A crimson hero shows the latest version and release date read live from GitHub Releases, with a large saffron Download APK button, install steps for Android and the release notes. Styled like the app: crimson, saffron and warm ivory with Plus Jakarta Sans.">
-<meta name="description" content="Download the latest Muniz Namkeen POS app for Android.">
+<title>Download Muniz Namkeen</title>
+<meta name="claude:search" content="Download page for the Muniz Namkeen Android app. A crimson hero shows the latest version and release date read live from GitHub Releases, with a large saffron Download APK button and install steps for Android. Styled like the app: crimson, saffron and warm ivory with Plus Jakarta Sans.">
+<meta name="description" content="Download the latest Muniz Namkeen app for Android.">
 <meta name="theme-color" content="#6B0E12">
 <link rel="icon" href="logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -29,8 +29,6 @@ header::after{content:"";position:absolute;inset:auto -10% -60% auto;width:70vma
 .brand{display:flex;align-items:center;gap:10px;font-weight:700;color:#fff;text-decoration:none}
 .brand span{background:#fff;border-radius:10px;padding:4px 6px;display:grid}
 .brand img{height:26px;width:auto}
-.top a.all{color:#fff;font-size:14px;font-weight:600;text-decoration:none;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:8px 14px}
-.top a.all:hover{background:rgba(255,255,255,.12)}
 .hero{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;align-items:center;padding:20px 20px 48px;position:relative;z-index:1}
 h1{font-size:clamp(32px,6vw,52px);line-height:1.05;margin:0 0 12px;font-weight:800;letter-spacing:-.02em}
 .lede{font-size:17px;margin:0 0 22px;color:#FBE9E7;max-width:34em}
@@ -65,10 +63,6 @@ section{margin-bottom:48px}
 .steps li::before{content:counter(s);display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--red);color:#fff;font-weight:800;margin-bottom:12px}
 .steps b{display:block;font-size:17px;margin-bottom:4px}
 .steps p{margin:0;color:var(--soft);font-size:15px}
-.card{background:var(--surf);border:1px solid var(--line);border-radius:20px;padding:22px}
-.notes{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;color:var(--ink);font:inherit}
-.muted{color:var(--soft)}
-.warn{border-left:4px solid var(--saf);background:color-mix(in srgb,var(--saf) 8%,var(--surf))}
 footer{border-top:1px solid var(--line);padding:22px 0 36px;color:var(--soft);font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
 
@@ -82,12 +76,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-betw
 <body>
 <header>
  <div class="wrap top">
-  <a class="brand" href="#"><span><img src="logo.png" alt="Muniz Namkeen" width="40" height="26"></span>POS</a>
-  <a class="all" id="allTop" href="https://github.com/Saminkadivar/muniz-namkeen-releases/releases">All releases</a>
+  <a class="brand" href="#"><span><img src="logo.png" alt="Muniz Namkeen" width="40" height="26"></span>Muniz Namkeen</a>
  </div>
  <div class="wrap hero">
   <div>
-   <h1>Muniz Namkeen POS for Android</h1>
+   <h1>Muniz Namkeen for Android</h1>
    <p class="lede">Billing for the shop counter and wholesale orders. Download the latest APK and install it on your phone or tablet.</p>
    <ul class="meta" aria-live="polite">
     <li>Version <b id="ver">loading…</b></li>
@@ -121,21 +114,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-betw
   </ol>
  </section>
 
- <section class="card">
-  <h2 id="notesTitle">What’s in this release</h2>
-  <pre class="notes" id="notes"><span class="muted">Loading release notes…</span></pre>
- </section>
-
- <section class="card warn">
-  <b>Updating over an older version?</b>
-  <p class="muted" style="margin:6px 0 0">Install the new APK over the app you already have, without uninstalling it first, so your login and settings stay. If Android says the app conflicts with an existing one, ask the shop admin before uninstalling.</p>
- </section>
 </main>
 
 <footer>
  <div class="wrap">
-  <span>Muniz Namkeen POS · Android app</span>
-  <span>Files are served from <a href="https://github.com/Saminkadivar/muniz-namkeen-releases/releases">GitHub Releases</a></span>
+  <span>Muniz Namkeen · Android app</span>
  </div>
 </footer>
 
@@ -150,7 +133,6 @@ const apkOf=r=>{const a=(r.assets||[]).filter(x=>/\.apk$/i.test(x.name));return 
 function fail(){
  $('ver').textContent='not available';$('date').textContent='not available';
  $('dlSub').textContent='Always gets the newest version';
- $('notes').innerHTML='<span class="muted">Couldn’t load release details right now. The Download APK button still gets the latest version.</span>';
 }
 
 fetch('https://api.github.com/repos/'+REPO+'/releases/latest',{headers:{Accept:'application/vnd.github+json'}})
@@ -166,10 +148,6 @@ fetch('https://api.github.com/repos/'+REPO+'/releases/latest',{headers:{Accept:'
    $('size').textContent=fmtSize(apk.size);$('sizeLi').hidden=false;
    $('dlSub').textContent=tag+' · '+fmtSize(apk.size);
   }
-  // Drop the boilerplate title line; show the rest as plain text.
-  const body=(latest.body||'').split(/\r?\n/).filter((l,i)=>!(i===0&&l.trim()===(latest.name||'').trim())).join('\n').trim();
-  $('notesTitle').textContent='What’s in '+tag;
-  $('notes').textContent=body||'No release notes for this version.';
  })
  .catch(fail);
 }
